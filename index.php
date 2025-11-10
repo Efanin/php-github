@@ -12,24 +12,24 @@
     function show_dir($dir, $current,$tab){
         foreach($dir as $el){
             if($el == '.' || $el == '..' ) continue;
-            if(is_dir(__DIR__ . $current . $el)){
-                echo "$tab--$el </br>";
-                $curr_dir = scandir(__DIR__ . $current . $el);
-                show_dir($curr_dir, "/$current/$el/","$tab----");
+            if(is_dir(__DIR__ . $current . DIRECTORY_SEPARATOR . $el)){
+                echo "<small style='padding-left:{$tab}px;'>$el</small></br>";
+                $curr_dir = scandir(__DIR__ . $current . DIRECTORY_SEPARATOR . $el);
+                show_dir($curr_dir, $current . DIRECTORY_SEPARATOR . $el , $tab+50);
                 continue;
             }
-            $el = __DIR__ . $current . $el;
+            $el = $current . DIRECTORY_SEPARATOR. $el;
             echo "
-            $tab
+          
             <form method='post'>
-            <input value='$el' name='file' type='submit'>
+            <input style='padding-left:{$tab}px;' class='form-control-plaintext text-start' value='$el' name='file' type='submit'>
             </form>
-            </br>
+            
             ";
         }
     }
-    $dir = scandir(__DIR__ . '/files/');
-    show_dir($dir, '/files/','');
+    $dir = scandir(__DIR__ . DIRECTORY_SEPARATOR . 'files');
+    show_dir($dir, DIRECTORY_SEPARATOR .'files',10);
     ?>
     <iframe src="<?php echo $_POST['file'] ?>"></iframe>
 
